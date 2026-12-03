@@ -34,6 +34,11 @@ Official plugin page: [Custom Favicon on Themeist](https://themeist.com/plugins/
 
 Need help? Ask in the [Support Forum on WordPress.org](https://wordpress.org/support/plugin/custom-favicon/)
 
+### Other plugins by Themeist
+- [Build Mode](https://wordpress.org/plugins/build-mode/): show visitors a maintenance or coming-soon page while you work on your site.
+- [Custom Login Logo](https://wordpress.org/plugins/custom-login-logo/): replace the WordPress logo on the login page with your own.
+- [I Recommend This](https://wordpress.org/plugins/i-recommend-this/): let visitors like or recommend your posts with one click.
+
 == Installation ==
 
 1. Upload the `/custom-favicon/` folder to `/wp-content/plugins/`
