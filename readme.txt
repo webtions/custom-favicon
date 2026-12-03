@@ -3,8 +3,8 @@ Contributors: themeist, hchouhan
 Donate link: https://themeist.com/plugins/wordpress/custom-favicon/
 Tags: favicon, icon, site icon, svg icon, dark mode
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 1.1.1
+Tested up to: 7.2
+Stable tag: 1.2.0
 Requires PHP: 8.2
 License: GPL-3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
@@ -20,6 +20,7 @@ Easily add a custom favicon and Apple touch icon to your WordPress site, includi
 - Upload separate favicon for WordPress Dashboard and login page
 - Upload Apple touch icons for iOS devices
 - Upload dark mode specific favicon
+- Upload a separate dark mode favicon for the Dashboard and login page
 - SVG favicon support
 - Option to disable default WordPress Site Icon output
 - Clean and simple settings page under **Settings → Custom Favicon**
@@ -48,7 +49,7 @@ Yes. When enabled, the plugin replaces WordPress’s default favicon and Apple i
 Yes. Modern browsers support SVG favicons. If your theme doesn’t allow SVG uploads, you may need to enable that manually.
 
 = Does this support light/dark mode favicons? =
-Yes. You can upload separate favicons for light and dark appearance modes using the `prefers-color-scheme` media query.
+Yes. You can upload separate favicons for light and dark appearance modes using the `prefers-color-scheme` media query. The Dashboard and login page have their own dark mode field too.
 
 = Can editors access the settings page? =
 By default, only Administrators (with the `manage_options` capability) can access the settings page.
@@ -57,11 +58,16 @@ Developers can override this using the `custom_favicon_capability` filter. For e
 add_filter( 'custom_favicon_capability', function () {
     return 'edit_theme_options';
 } );
+```
 
 = Where can I get help? =
 You can ask your question in the [WordPress.org Support Forum](https://wordpress.org/support/plugin/custom-favicon/)
 
 == Changelog ==
+
+= 1.2.0 - (3 December 2026) =
+* Added: Dark mode favicon for the Dashboard and login page
+* Tested up to WordPress 7.2
 
 = 1.1.1 - (17 November 2026) =
 * Changed: Minimum PHP version is now 8.2

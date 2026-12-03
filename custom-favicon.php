@@ -3,7 +3,7 @@
  * Plugin Name: Custom Favicon
  * Plugin URI: https://themeist.com/plugins/wordpress/custom-favicon/#utm_source=wp-plugin&utm_medium=i-recommend-this&utm_campaign=plugins-page
  * Description: Adds support for custom favicons across WordPress frontend, admin, and login pages, including dark mode and SVG support.
- * Version: 1.1.1
+ * Version: 1.2.0
  * Author: Themeist
  * Author URI: https://themeist.com/
  * Author Email: support@themeist.com/
@@ -141,6 +141,7 @@ if ( ! class_exists( 'Themeist_Custom_Favicon' ) ) {
 			add_settings_field( 'favicon_default_url', __( 'Favicon (Default)', 'custom-favicon' ), array( $this, 'field_image_url' ), $this->option_key, 'favicon_section', array( 'key' => 'favicon_default_url' ) );
 			add_settings_field( 'favicon_dark_url', __( 'Favicon (Dark Mode Override)', 'custom-favicon' ), array( $this, 'field_image_url' ), $this->option_key, 'favicon_section', array( 'key' => 'favicon_dark_url' ) );
 			add_settings_field( 'favicon_admin_url', __( 'Favicon (Admin Area)', 'custom-favicon' ), array( $this, 'field_image_url' ), $this->option_key, 'favicon_section', array( 'key' => 'favicon_admin_url' ) );
+			add_settings_field( 'favicon_admin_dark_url', __( 'Favicon (Admin Area, Dark Mode Override)', 'custom-favicon' ), array( $this, 'field_image_url' ), $this->option_key, 'favicon_section', array( 'key' => 'favicon_admin_dark_url' ) );
 			add_settings_field( 'disable_site_icon', __( 'Disable WordPress Site Icon', 'custom-favicon' ), array( $this, 'field_checkbox' ), $this->option_key, 'favicon_section', array( 'key' => 'disable_site_icon' ) );
 
 			add_settings_section( 'apple_section', __( 'Apple Touch Icons', 'custom-favicon' ), array( $this, 'section_description_apple' ), $this->option_key );
@@ -292,11 +293,18 @@ if ( ! class_exists( 'Themeist_Custom_Favicon' ) ) {
 		 * Output favicon and Apple icons in admin area and login screen.
 		 */
 		public function output_admin_favicons() {
-			$options = get_option( $this->option_key );
+			$options    = get_option( $this->option_key );
+			$admin      = $options['favicon_admin_url'] ?? '';
+			$admin_dark = $options['favicon_admin_dark_url'] ?? '';
 
-			if ( ! empty( $options['favicon_admin_url'] ) ) {
-				$type = str_ends_with( $options['favicon_admin_url'], '.svg' ) ? 'image/svg+xml' : '';
-				echo '<link rel="shortcut icon" href="' . esc_url( $options['favicon_admin_url'] ) . '"'
+			if ( $admin_dark ) {
+				$this->output_favicon_tag( $admin_dark, '(prefers-color-scheme: dark)' );
+				if ( $admin ) {
+					$this->output_favicon_tag( $admin, '(prefers-color-scheme: light)' );
+				}
+			} elseif ( ! empty( $admin ) ) {
+				$type = str_ends_with( $admin, '.svg' ) ? 'image/svg+xml' : '';
+				echo '<link rel="shortcut icon" href="' . esc_url( $admin ) . '"'
 					. ( $type ? ' type="' . esc_attr( $type ) . '"' : '' )
 					. ' />' . "\n";
 			}
